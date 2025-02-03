@@ -1,0 +1,1 @@
+Welcome to the ComPASS project documentation! Here, you will find all the information necessary to effectively utilize the Python package **compass**, including key setup steps and insightful tutorials for analyzing the results.
