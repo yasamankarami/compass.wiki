@@ -13,11 +13,17 @@ Instructions on creating the configuration file are available [here]().
 The current output of the program goes to the console and includes the main steps of the workflow. The **Normal Termination** message will always indicate a successful run.
 
  📋  System details: number of trajectories are 1
+
  📋  System details: number of residues are 1262
+
  ⏱️  Until datastructures prepared: 4.43 s
+
  ⏱️  Until compilation of descriptors-related functions: 12.47 s
+
  📋  System details: number of frames are 4525
+
  ⏱️  Until descriptors computed: 605.38 s
+
  ⏱️  Until saving & plotting matrices: 623.72 s
  ⏱️  Until PCA & Adjacency matrix computing: 631.63 s
  🔍  Processing matrices for graph construction
