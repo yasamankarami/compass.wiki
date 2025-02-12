@@ -25,37 +25,69 @@ The current output of the program goes to the console and includes the main step
  ⏱️  Until descriptors computed: 605.38 s
 
  ⏱️  Until saving & plotting matrices: 623.72 s
+
  ⏱️  Until PCA & Adjacency matrix computing: 631.63 s
+
  🔍  Processing matrices for graph construction
+
  📦  Processed 972 amino acid residues.
+
  🧬  Processed 290 nucleic acid residues.
+
  ⚙️  Total residues processed: 1262.
+
  🕸️  Graph network construction is complete.
+
  📥  Graph and atom mapping saved to results/ncp601/network/graph_cutoff_5.json
+
  📈  Histogram of edge weights saved to results/ncp601/network/graph_cutoff_5_histogram.png
+
  🖥️  Processed graph for cutoff 5 in 0.61 seconds
+
  📥  Graph and atom mapping saved to results/ncp601/network/graph_cutoff_10.json
+
  📈  Histogram of edge weights saved to results/ncp601/network/graph_cutoff_10_histogram.png
+
  🖥️  Processed graph for cutoff 10 in 0.73 seconds
+
  ⏳  Until graphs construction: 634.15 s
+
  📐  Shortest paths computation completed in 9.67 seconds
+
  📥  Top 50 shortest paths with node and residue mapping written to results/ncp601/network/graph_cutoff_5_top_10_shortest_paths.txt
+
  📥  Top 5% nodes identified and saved as allosteric hotspots to results/ncp601/network/graph_cutoff_5_top_5_percent_nodes.txt 
+
  ⏳  Until network parameters computed: 680.28 s
+
  🧩  Leiden detected 15 communities with modularity 0.8054.
+
  🧩  Communities saved to results/ncp601/network/graph_cutoff_5_communities_leiden.txt
+
  🧩  Communities detected using Leiden algorithm saved to results/ncp601/network/graph_cutoff_5_communities_leiden.txt
+
  🧩  Cliques saved to results/ncp601/network/graph_cutoff_10_cliques.txt
+
  ⏳  Until communities and cliques detection: 680.71 s
+
  🧊  PyMOL script for communities saved to results/ncp601/network/graph_cutoff_5_communities.pml
+
  🧊  PyMOL script for graph attributes saved with prefix results/ncp601/network/graph_cutoff_5_graph
+
  🧊 PyMOL script to highlight top nodes saved to results/ncp601/network/graph_cutoff_5_top_5_percent.pml
+
  🧊 PyMOL script for top shortest paths saved to results/ncp601/network/graph_cutoff_5_top_paths.pml
+
  🧊  PyMOL script for cliques saved to results/ncp601/network/graph_cutoff_10_cliques.pml
+
  🖥️  PyMOL scripts generated.
+
  ⏳  User Time: 3705.90 seconds
+
  ⏳  System Time: 25.99 seconds
+
  ⏳  Wall Clock Time: 695.87 seconds
+
 **** -------Normal Termination -------****
  
 # **compass** outputs
