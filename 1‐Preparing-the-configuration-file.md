@@ -1,3 +1,5 @@
+Welcome to the ComPASS project documentation! Here, you will find all the information necessary to effectively utilize the Python package **compass**, including key setup steps and insightful tutorials for analyzing the results.
+
 As a command-line tool, **compass** requires only the path to a well-structured configuration file. Following, there is a detailed explanation on how to construct this file, section by section. Note that all sections and parameters are mandatory and checked before **compass** execution. In the example directory of the repository, you can find the [template](https://github.com/rglez/compass/blob/master/example/params_1kx5.cfg) of this file.
 
 
