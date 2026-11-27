@@ -1,6 +1,6 @@
 # Overview
 
-This tutorial offers a step-by-step guide for running the **compass** package and understanding the generated files' content. Please consult the related [publication]() for a methodological introduction. The accompanying code can be accessed freely on [GitHub](https://github.com/yasamankarami/compass/tree/master). 
+This tutorial offers a step-by-step guide for running the **compass** package and understanding the generated files' content. Please consult the related [publication](https://doi.org/10.1021/acs.jctc.5c00445) for a methodological introduction. The accompanying code can be accessed freely on [GitHub](https://github.com/yasamankarami/compass/tree/master). 
 
 # Running compass
 
@@ -8,7 +8,7 @@ Once installed (please see the installation details), running compass is as simp
 
 ```compass path-to-config-file```
 
-Instructions on creating the configuration file are available [here]().
+Instructions on creating the configuration file are available [here](https://github.com/yasamankarami/compass/wiki/1%E2%80%90Preparing-the-configuration-file). Outputs that are not needed can be skipped with `--no-images` (PNG plots), `--no-pymol` (PyMOL scripts) and `--no-shortest-paths` (shortest paths between all residue pairs, and so the top paths), which saves time and disk space.
 
 The current output of the program goes to the console and includes the main steps of the workflow. The **Normal Termination** message will always indicate a successful run.
 
@@ -120,27 +120,27 @@ The stored matrices include the following:
 
 - Communication propensity matrix (**COMMPROP**): This matrix is derived from the variance of the distances between the pairs of residues on the MD trajectory. We compute the communication propensity for each pair of residues as detailed in [this reference](). Then, the matrix is inversed and normalized to 1 (more communicating pairs have values close to 1).
 
-- Generalized correlation matrix (**GC**): This matrix is calculated from MD trajectory data to capture non-linear dependencies between residues. We start by extracting the positions of the CA and C5' atoms across all trajectory frames. We compute the covariance matrix for each pair of residues and extract the mutual information matrix (**MI**), which is then transformed into a generalized correlation coefficient to better capture the complex interactions inherent in macromolecular complexes. This transformation involves using mutual information as an intermediary, ensuring that the resulting matrix reflects linear and non-linear correlations. The equations are provided in the [associated publication]().
+- Generalized correlation matrix (**GC**): This matrix is calculated from MD trajectory data to capture non-linear dependencies between residues. We start by extracting the positions of the CA and C5' atoms across all trajectory frames. We compute the covariance matrix for each pair of residues and extract the mutual information matrix (**MI**), which is then transformed into a generalized correlation coefficient to better capture the complex interactions inherent in macromolecular complexes. This transformation involves using mutual information as an intermediary, ensuring that the resulting matrix reflects linear and non-linear correlations. The equations are provided in the [associated publication](https://doi.org/10.1021/acs.jctc.5c00445).
 
 - Adjacency matrix (**ADJACENCY**): This matrix is constructed by integrating the generalized correlation matrix (GC), the interaction frequency matrix (INTERACTIONS), and the communication propensity matrix (COMMPROP). These were first flattened into a combined matrix of dimensions $N * 3N$, where $N$ represents the number of residues. Principal Component Analysis (PCA) was then applied to reduce the dimensionality of the combined matrix, retaining the top two principal components. Its transformation resulted in a reduced matrix of dimensions $N * 2$. Subsequently, the pairwise distances between the rows of this PCA-transformed matrix were calculated to generate a pairwise distance matrix of dimensions $N * N$. From this, a covariance matrix was computed, which captures the relationships between residue pairs. The decomposition of the eigenvalues was performed on the covariance matrix, and the two principal components (eigenvectors) corresponding to the largest eigenvalues were selected. These steps culminated in three $N * N$ matrices encapsulating key residue-residue relationships, forming the basis for the final adjacency matrix used in network analysis.
 
 ## Network directory
 
-The network sub-folder contains several files designed to assist with the visualization and interpretation of the constructed communication network, helping to understand the network structure, identify key residues, and explore communication pathways. These files include various graph representations in the form of PyMOL sessions (`.pml` files), enabling 3D visualization of the network structure. The folder also includes several text files describing the graph properties, such as centrality measures, community assignments, and edge betweenness data. We illustrate each file with a nucleosome example described in the [associated publication](). Note that for `.pml` files, you should first load the system's topology in PyMOl, which you will also find inside the network directory.
+The network sub-folder contains several files designed to assist with the visualization and interpretation of the constructed communication network, helping to understand the network structure, identify key residues, and explore communication pathways. These files include various graph representations in the form of PyMOL sessions (`.pml` files), enabling 3D visualization of the network structure. The folder also includes several text files describing the graph properties, such as centrality measures, community assignments, and edge betweenness data. We illustrate each file with a nucleosome example described in the [associated publication](https://doi.org/10.1021/acs.jctc.5c00445). The `.pml` files load the system's structure themselves (a copy of the topology is inside the network directory), so they can be opened directly in PyMOL.
 
  - Network Overview
 	- **`graph_cutoff_5.json`:** This JSON file provides the fundamental data representing the communication network at a cutoff of  $5\overset{\circ}{A}$. It contains nodes and edges defining the network's structure. This file serves as the base data for all subsequent analyses and visualizations.
 
 -  Paths 
-	-  **`graph_cutoff_5_graph_all.pml`:** This PyMOL session visualizes all the paths computed in the communication network. Open this file in PyMOL (after loading the system's topology) to obtain a 3D representation of the paths in the network, allowing you to explore the connections between residues (Figure 1A) interactively.
+	-  **`graph_cutoff_5_graph_all.pml`:** This PyMOL session visualizes all the paths computed in the communication network. Open this file in PyMOL to obtain a 3D representation of the paths in the network, allowing you to explore the connections between residues (Figure 1A) interactively.
 	
 	- **`graph_cutoff_5_shortest_paths.txt`:** This file lists the shortest paths between all residue pairs. Each line represents a pair of residues and the shortest path connecting them.
 	
-	- **`graph_cutoff_5_alt_paths.txt` and `graph_cutoff_5_alt_paths.pml`:** These files provide alternative paths between residue pairs. The `.txt` file contains the raw data, while the `.pml` file offers a PyMOL visualization of these alternative routes (Figure 1C).
+	- **`graph_cutoff_5_alt_paths_<source>_<target>.txt` and `.pml`:** These files provide alternative paths between each source and target pair given in the configuration file (e.g. `graph_cutoff_5_alt_paths_29A_427A.txt`). The `.txt` file contains the raw data, while the `.pml` file offers a PyMOL visualization of these alternative routes, one coloured group per path (Figure 1C).
 	
 	- **`graph_cutoff_5_top_10_shortest_paths.txt`:** This file contains the top 10% shortest paths.
 	
-	- **`graph_cutoff_5_top_paths.pml`:** This PyMOL script visualizes the top-ranked communication pathways, clearly representing the most efficient communication routes within the network (Figure 1B).
+	- **`graph_cutoff_5_top_paths.pml`:** This PyMOL script visualizes the top-ranked communication pathways, clearly representing the most efficient communication routes within the network (Figure 1B). Each path is its own group (`path_1`, `path_2`, ...); type `hide_paths` in PyMOL and click on a path to see it alone, or `show_paths` to see them all again.
 
 - Centrality Measures
 	- **`graph_cutoff_5_centralities.txt`:** This file provides centrality measures for each residue (node). These measures (betweenness, closeness, and degree) quantify the importance of each residue within the network. High centrality values indicate that residues play crucial roles in communication.
